@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://generativelanguage.googleapis.com; img-src 'self' data:; font-src 'self'">
-  <meta name="description" content="AeroShield — GenAI-powered Urban Air Quality Assistant. Navigate winter smog with low-emission routines, IAQ hacks, and impact tracking.">
-  <title>AeroShield — Urban Air Quality Assistant</title>
+  <meta name="description" content="AeroShield — Professional GenAI-powered Urban Air Quality Assistant. Navigate severe winter smog with precision routines, IAQ hacks, and impact scorecards.">
+  <title>AeroShield — Urban Air Quality Intelligence</title>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/a11y.css">
@@ -13,123 +13,201 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  <!-- Top Navigation Header -->
   <header role="banner" class="header">
-    <h1 class="header__title">
-      <span aria-hidden="true">🛡️</span> AeroShield
-    </h1>
-    <p class="header__subtitle">Urban Air Quality Assistant</p>
+    <div class="header__inner">
+      <div class="header__brand">
+        <div class="header__logo" aria-hidden="true">🛡️</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <h1 class="header__title">AeroShield</h1>
+            <span class="header__badge">AI Inversion Engine</span>
+          </div>
+          <p class="header__subtitle">Urban Air Quality Intelligence &amp; Exposure Mitigation Console</p>
+        </div>
+      </div>
+    </div>
   </header>
 
+  <!-- Navigation Bar / Dashboard Sections -->
   <nav role="navigation" aria-label="Main navigation" class="nav">
     <div role="tablist" aria-label="Dashboard sections" class="nav__tabs">
       <button role="tab" aria-selected="true" aria-controls="panel-routine" id="tab-routine" class="nav__tab">
-        Daily Routines
+        <span aria-hidden="true">⏱️</span> Daily Routines
       </button>
       <button role="tab" aria-selected="false" aria-controls="panel-iaq" id="tab-iaq" class="nav__tab">
-        IAQ Hacks
+        <span aria-hidden="true">🛠️</span> IAQ Hacks
       </button>
       <button role="tab" aria-selected="false" aria-controls="panel-impact" id="tab-impact" class="nav__tab">
-        Impact
+        <span aria-hidden="true">📊</span> Impact Scorecard
       </button>
       <button role="tab" aria-selected="false" aria-controls="panel-community" id="tab-community" class="nav__tab">
-        Community
+        <span aria-hidden="true">🤝</span> Community Pledges
       </button>
     </div>
   </nav>
 
+  <!-- Main Content Container -->
   <main id="main" role="main" class="main">
-    <!-- AQI Status -->
-    <section aria-labelledby="aqi-heading" class="section">
-      <h2 id="aqi-heading" class="section__title">Current Air Quality</h2>
-      <div role="status" aria-live="polite" aria-atomic="true" id="aqi-status" class="aqi-status">
-        <!-- Rendered by js/ui/components/aqi-badge.js -->
-        <p class="aqi-status__placeholder">Loading air quality data…</p>
-      </div>
-      <div id="smog-alert" role="alert" aria-live="assertive" class="alert alert--hidden"></div>
-    </section>
-
-    <!-- Location & Persona -->
-    <section aria-labelledby="location-heading" class="section">
-      <h2 id="location-heading" class="section__title">Your Context</h2>
-      <form id="context-form" class="form" aria-label="Location and lifestyle preferences">
-        <div class="form__group">
-          <label for="city-input">City</label>
-          <input type="text" id="city-input" name="city" placeholder="e.g., Delhi" autocomplete="off" required>
+    
+    <!-- Top Hero Section: Ambient AQI Monitor & Context Form -->
+    <div class="dashboard-hero">
+      
+      <!-- AQI Real-Time Monitor Card -->
+      <section aria-labelledby="aqi-heading" class="card-panel aqi-card">
+        <div class="section__header">
+          <h2 id="aqi-heading" class="section__title">
+            <span aria-hidden="true">📡</span> Ambient AQI Monitor
+          </h2>
+          <span class="section__caption">CPCB Indian Standard</span>
         </div>
-        <div class="form__group">
-          <label for="persona-select">Family Member Profile</label>
-          <select id="persona-select" name="persona">
-            <option value="healthy">Healthy Adult</option>
-            <option value="infant">Infant / Parent of Young Child</option>
-            <option value="asthmatic">Asthmatic / Respiratory Condition</option>
-            <option value="senior">Senior Citizen (65+)</option>
-            <option value="athlete">Athlete / High-Intensity Exerciser</option>
-            <option value="commuter">Daily Commuter</option>
-          </select>
+        <p>Continuous monitoring calibrated for nocturnal boundary-layer dynamics and winter smog traps.</p>
+        
+        <div role="status" aria-live="polite" aria-atomic="true" id="aqi-status" class="aqi-status">
+          <p class="aqi-status__placeholder">Loading live environmental metrics…</p>
         </div>
-        <div class="form__group">
-          <label for="commute-km">Commute Distance (km one-way)</label>
-          <input type="number" id="commute-km" name="commuteKm" min="0" max="100" step="0.5" value="10">
+        
+        <div id="smog-alert" role="alert" aria-live="assertive" class="alert alert--hidden"></div>
+      </section>
+
+      <!-- Location & Vulnerability Persona Setup -->
+      <section aria-labelledby="location-heading" class="card-panel">
+        <div class="section__header">
+          <h2 id="location-heading" class="section__title">
+            <span aria-hidden="true">👤</span> Lifestyle &amp; Exposure Profile
+          </h2>
+          <span class="section__caption">Context Parameters</span>
         </div>
-        <div class="form__group">
-          <label for="room-size">Room Volume (m³) — for IAQ calculations</label>
-          <input type="number" id="room-size" name="roomVolume" min="10" max="500" step="5" value="40">
+        
+        <form id="context-form" class="form" aria-label="Location and lifestyle preferences">
+          <div class="form__grid">
+            <div class="form__group">
+              <label for="city-input">Target City</label>
+              <input type="text" id="city-input" name="city" placeholder="e.g., Delhi, Mumbai, London" value="Delhi" autocomplete="off" required>
+            </div>
+            <div class="form__group">
+              <label for="persona-select">Vulnerability Profile</label>
+              <select id="persona-select" name="persona">
+                <option value="healthy">Healthy Adult (1.0x)</option>
+                <option value="infant">Infant / Young Child (1.75x)</option>
+                <option value="asthmatic">Asthmatic / Respiratory (1.85x)</option>
+                <option value="senior">Senior Citizen 65+ (1.65x)</option>
+                <option value="athlete">Athlete / Heavy Cardio (1.50x)</option>
+                <option value="commuter">Daily Road Commuter (1.25x)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__grid">
+            <div class="form__group">
+              <label for="commute-km">One-Way Commute (km)</label>
+              <input type="number" id="commute-km" name="commuteKm" min="0" max="100" step="0.5" value="10">
+            </div>
+            <div class="form__group">
+              <label for="room-size">Room Volume (m³) for IAQ</label>
+              <input type="number" id="room-size" name="roomVolume" min="10" max="500" step="5" value="40">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary">
+            <span>Generate Optimized Plan</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Tab Panels Container -->
+    <div class="panels-container">
+      
+      <!-- Panel 1: Routine -->
+      <section role="tabpanel" id="panel-routine" aria-labelledby="tab-routine" class="card-panel panel panel--active">
+        <div class="section__header">
+          <h2 class="section__title">
+            <span aria-hidden="true">⏱️</span> Diurnal Inversion Optimized Routine
+          </h2>
+          <span class="section__caption">24-Hour Schedule</span>
         </div>
-        <button type="submit" class="btn btn--primary">Generate My Plan</button>
-      </form>
-    </section>
+        <p style="margin-bottom: 1.25rem;">Activities shifted dynamically to exploit afternoon solar boundary expansion and evade the nocturnal smog trap.</p>
+        <div id="routine-output" class="routine-output" aria-live="polite">
+          <p>Submit your context above to generate a personalized 24-hour routine.</p>
+        </div>
+      </section>
 
-    <!-- Tab Panels -->
-    <section role="tabpanel" id="panel-routine" aria-labelledby="tab-routine" class="panel panel--active">
-      <h2 class="section__title">Low-Emission Daily Routine</h2>
-      <div id="routine-output" class="routine-output" aria-live="polite">
-        <p>Submit your context above to generate a personalized 24-hour routine.</p>
+      <!-- Panel 2: IAQ Hacks -->
+      <section role="tabpanel" id="panel-iaq" aria-labelledby="tab-iaq" class="card-panel panel panel--hidden">
+        <div class="section__header">
+          <h2 class="section__title">
+            <span aria-hidden="true">🛠️</span> Verified Indoor Air Quality Protocols
+          </h2>
+          <span class="section__caption">CADR &amp; Filtration</span>
+        </div>
+        <p style="margin-bottom: 1.25rem;">Scientifically quantified home air purification and targeted 4-ACH ventilation schedules.</p>
+        <div id="iaq-output" class="iaq-output" aria-live="polite">
+          <p>Submit your context above to get tailored IAQ recommendations.</p>
+        </div>
+      </section>
+
+      <!-- Panel 3: Impact -->
+      <section role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" class="card-panel panel panel--hidden">
+        <div class="section__header">
+          <h2 class="section__title">
+            <span aria-hidden="true">📊</span> Exposure &amp; Carbon Abatement Scorecard
+          </h2>
+          <span class="section__caption">Quantitative Verification</span>
+        </div>
+        <p style="margin-bottom: 1.25rem;">Mathematical quantification of inhaled particulate dosage prevented, cigarette equivalents averted, and emissions abated.</p>
+        <div id="impact-output" class="impact-output" aria-live="polite">
+          <p>Submit your context above to see the direct impact of your choices.</p>
+        </div>
+      </section>
+
+      <!-- Panel 4: Community -->
+      <section role="tabpanel" id="panel-community" aria-labelledby="tab-community" class="card-panel panel panel--hidden">
+        <div class="section__header">
+          <h2 class="section__title">
+            <span aria-hidden="true">🤝</span> Collective Smog Mitigation Pledges
+          </h2>
+          <span class="section__caption">Community Action</span>
+        </div>
+        <p style="margin-bottom: 1.25rem;">Coordinated community action to reduce localized emissions and safeguard high-vulnerability neighbors.</p>
+        <div id="community-output" class="community-output">
+          <ul class="pledge-list" role="list">
+            <li><strong>Transit Shift:</strong> Shift 5 weekly commutes from solo petrol/diesel vehicle to electrified metro rail.</li>
+            <li><strong>Community Air Cleaning:</strong> Deploy a DIY Corsi-Rosenthal MERV-13 filter in apartment community spaces.</li>
+            <li><strong>Vulnerable Outreach:</strong> Coordinate proactive morning check-ins with elderly neighbors during Severe alerts.</li>
+            <li><strong>Biomass Prohibition:</strong> Ban open waste burning and unsealed biomass heating during nocturnal inversion hours.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- AI Assistant Interactive Section -->
+    <section aria-labelledby="ai-heading" class="section ai-assistant-card" style="margin-top: 2.5rem;">
+      <div class="section__header" style="border-bottom-color: rgba(59, 130, 246, 0.2);">
+        <h2 id="ai-heading" class="section__title">
+          <span aria-hidden="true">💬</span> Ask AeroShield AI Assistant
+        </h2>
+        <span class="header__badge">OWASP Protected</span>
       </div>
-    </section>
-
-    <section role="tabpanel" id="panel-iaq" aria-labelledby="tab-iaq" class="panel panel--hidden">
-      <h2 class="section__title">Indoor Air Quality Hacks</h2>
-      <div id="iaq-output" class="iaq-output" aria-live="polite">
-        <p>Submit your context above to get tailored IAQ recommendations.</p>
-      </div>
-    </section>
-
-    <section role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" class="panel panel--hidden">
-      <h2 class="section__title">Your Impact Scorecard</h2>
-      <div id="impact-output" class="impact-output" aria-live="polite">
-        <p>Submit your context above to see the direct impact of your choices.</p>
-      </div>
-    </section>
-
-    <section role="tabpanel" id="panel-community" aria-labelledby="tab-community" class="panel panel--hidden">
-      <h2 class="section__title">Community Action</h2>
-      <div id="community-output" class="community-output">
-        <p>Share your smog-fighting pledges with your neighborhood.</p>
-        <ul class="pledge-list" role="list">
-          <li>I will shift my commute to metro this week.</li>
-          <li>I will build a Corsi-Rosenthal box for my home.</li>
-          <li>I will check on elderly neighbors during severe smog days.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- AI Assistant -->
-    <section aria-labelledby="ai-heading" class="section">
-      <h2 id="ai-heading" class="section__title">Ask AeroShield AI</h2>
-      <form id="ai-form" class="form form--inline" aria-label="Ask the AI assistant a question">
+      <p>Have specific questions on mask filtration efficiency, safe child transit, or inversion timings? Consult our structured AI assistant.</p>
+      
+      <form id="ai-form" class="form form--inline" aria-label="Ask the AI assistant a question" style="margin-top: 1rem;">
         <label for="ai-input" class="sr-only">Your question about air quality</label>
         <input type="text" id="ai-input" name="question" placeholder="e.g., Is it safe for my child to play outside at 6 AM?" autocomplete="off">
-        <button type="submit" class="btn btn--secondary">Ask</button>
+        <button type="submit" class="btn btn--primary">Consult AI</button>
       </form>
-      <div id="ai-response" role="status" aria-live="polite" class="ai-response" aria-label="AI assistant response"></div>
+      <div id="ai-response" role="status" aria-live="polite" class="ai-response" aria-label="AI assistant response">Ready to assist. Enter your question above.</div>
     </section>
+
   </main>
 
+  <!-- Footer -->
   <footer role="contentinfo" class="footer">
-    <p>AeroShield · PromptWars Challenge 6 · Zero dependencies · WCAG 2.1 AAA</p>
+    <p><strong>AeroShield</strong> · PromptWars Virtual Challenge 6 · Zero External Dependencies · WCAG 2.1 AAA Compliant</p>
     <p class="footer__disclaimer">
-      <small>AeroShield provides informational guidance only. It is not a medical device. 
-      Consult a physician for health decisions. AQI data from Open-Meteo (free, no API key).</small>
+      <small>AeroShield provides computational environmental guidance based on CPCB and EPA models. It is not an FDA/CE medical device. 
+      Consult a licensed healthcare provider for personal clinical decisions. Atmospheric readings via Open-Meteo.</small>
     </p>
   </footer>
 

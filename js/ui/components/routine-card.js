@@ -12,30 +12,34 @@ export function renderRoutineCard(items = []) {
 
   const rows = items.map(item => `
     <tr>
-      <th scope="row">${item.time}</th>
+      <td class="time-col"><strong>${item.time}</strong></td>
       <td><strong>${item.activity}</strong></td>
-      <td class="${item.safe ? 'time-safe' : 'time-danger'}">
-        <span aria-hidden="true">${item.safe ? '✓' : '⚠️'}</span>
-        ${item.safe ? 'SAFE WINDOW' : 'DANGER ZONE'}
+      <td>
+        <span class="${item.safe ? 'time-safe' : 'time-danger'}">
+          <span aria-hidden="true">${item.safe ? '✓' : '⚠️'}</span>
+          ${item.safe ? 'SAFE WINDOW' : 'DANGER ZONE'}
+        </span>
       </td>
       <td>${item.recommendation}</td>
     </tr>
   `).join('');
 
   return `
-    <table class="routine-table" aria-label="24-Hour Low Emission Routine">
-      <caption>Optimized daily activities adjusted for winter thermal inversion</caption>
-      <thead>
-        <tr>
-          <th scope="col">Time Range</th>
-          <th scope="col">Activity</th>
-          <th scope="col">Status</th>
-          <th scope="col">Actionable Recommendation</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rows}
-      </tbody>
-    </table>
+    <div class="routine-table-wrapper">
+      <table class="routine-table" aria-label="24-Hour Low Emission Routine">
+        <caption>Diurnal activity optimization adjusted for winter boundary layer collapse</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time Range</th>
+            <th scope="col">Activity &amp; Mode</th>
+            <th scope="col">Inversion Risk</th>
+            <th scope="col">Actionable Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+    </div>
   `;
 }

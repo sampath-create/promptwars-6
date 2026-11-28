@@ -1,115 +1,326 @@
-/* ============================================
+/* ==========================================================================
    AeroShield — Component Styles
-   ============================================ */
+   Theme: High-Performance Environmental Intelligence Console
+   ========================================================================== */
 
-/* AQI Badge — Colorblind-safe triad */
+/* --------------------------------------------------------------------------
+   1. AQI Status Display & Triad Badge
+   -------------------------------------------------------------------------- */
+
+.aqi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.aqi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--aqi-good), var(--aqi-moderate), var(--aqi-severe));
+}
+
 .aqi-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius);
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
   color: #FFFFFF;
-  font-weight: 700;
-  font-size: var(--font-size-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
 }
+
+.aqi-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
 .aqi-badge--good         { background: var(--aqi-good); }
 .aqi-badge--satisfactory { background: var(--aqi-satisfactory); }
 .aqi-badge--moderate     { background: var(--aqi-moderate); }
 .aqi-badge--poor         { background: var(--aqi-poor); }
 .aqi-badge--very-poor    { background: var(--aqi-very-poor); }
 .aqi-badge--severe       { background: var(--aqi-severe); }
-.aqi-badge__icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
-.aqi-badge__value { font-size: var(--font-size-xl); font-weight: 800; }
 
-/* Routine Table */
+.aqi-badge__icon {
+  font-size: 2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqi-badge__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.aqi-badge__value {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+}
+
+.aqi-badge__label {
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+/* --------------------------------------------------------------------------
+   2. Optimized 24-Hour Routine Table
+   -------------------------------------------------------------------------- */
+
+.routine-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+}
+
 .routine-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
-}
-.routine-table th,
-.routine-table td {
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-border);
   text-align: left;
 }
+
+.routine-table th,
+.routine-table td {
+  padding: 1rem 1.125rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
 .routine-table th {
-  background: #F3F4F6;
+  background: var(--color-bg-surface-elevated);
+  color: var(--color-text-secondary);
   font-weight: 700;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.routine-table tr:hover td {
-  background: #F9FAFB;
-}
-.routine-table .time-safe { font-weight: 700; color: var(--aqi-good); }
-.routine-table .time-danger { font-weight: 700; color: var(--aqi-severe); }
 
-/* Hack Card */
+.routine-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.routine-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.routine-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.routine-table .time-col {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.routine-table .time-safe {
+  color: #34D399;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+}
+
+.routine-table .time-danger {
+  color: #F87171;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(239, 68, 68, 0.12);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   3. IAQ Hack Cards (Corsi-Rosenthal & Ventilation)
+   -------------------------------------------------------------------------- */
+
 .hack-card {
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.hack-card__title { font-size: var(--font-size-lg); font-weight: 700; margin-bottom: var(--space-sm); }
-.hack-card__cadr {
-  display: inline-block;
-  background: #E0F2FE;
-  color: #0C4A6E;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 9999px;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-}
-.hack-card__steps { margin-top: var(--space-sm); padding-left: var(--space-lg); }
-.hack-card__steps li { margin-bottom: var(--space-xs); }
 
-/* Impact Meter */
+.hack-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: var(--shadow-md);
+}
+
+.hack-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.hack-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.hack-card__cadr {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(13, 148, 136, 0.15);
+  color: #2DD4BF;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  font-family: var(--font-mono);
+}
+
+.hack-card__steps {
+  margin-top: var(--space-md);
+  padding-left: var(--space-lg);
+  color: var(--color-text-secondary);
+}
+
+.hack-card__steps li {
+  margin-bottom: var(--space-xs);
+  line-height: 1.6;
+}
+
+.hack-card__footer {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.hack-card__cost {
+  color: #34D399;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. Impact Scorecard & Mathematical Derivation Meter
+   -------------------------------------------------------------------------- */
+
 .impact-meter {
   display: grid;
   gap: var(--space-md);
 }
+
 .impact-meter__item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-sm) var(--space-md);
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  border-radius: var(--radius);
-}
-.impact-meter__label { font-weight: 600; }
-.impact-meter__value { font-size: var(--font-size-lg); font-weight: 800; color: var(--aqi-good); }
-.impact-meter__derivation {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  font-style: italic;
-  margin-top: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent-emerald);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  gap: var(--space-md);
 }
 
-/* Pledge List */
-.pledge-list { padding-left: var(--space-lg); }
-.pledge-list li { margin-bottom: var(--space-sm); }
+.impact-meter__item:hover {
+  transform: translateX(3px);
+  border-color: rgba(5, 150, 105, 0.5);
+  border-left-color: var(--color-accent-emerald);
+}
 
-/* Nav Tabs */
-.nav { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); }
-.nav__tabs { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
-.nav__tab {
-  padding: var(--space-sm) var(--space-md);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
-  background: transparent;
+.impact-meter__label {
   font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  margin-bottom: 0.125rem;
+}
+
+.impact-meter__derivation {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.impact-meter__value {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: #34D399;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   5. Community Action Section
+   -------------------------------------------------------------------------- */
+
+.pledge-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.pledge-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
   font-size: var(--font-size-sm);
-  cursor: pointer;
-  min-height: 44px;
 }
-.nav__tab[aria-selected="true"] {
-  background: var(--color-primary);
-  color: #FFFFFF;
-  border-color: var(--color-primary);
-}
-.nav__tab:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+
+.pledge-list li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+  font-weight: 800;
+  font-size: 0.875rem;
 }

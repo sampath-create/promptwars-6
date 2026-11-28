@@ -11,15 +11,18 @@ export function renderHackCard(hack) {
   const stepsList = hack.steps.map(step => `<li>${step}</li>`).join('');
   return `
     <article class="hack-card" aria-labelledby="hack-${hack.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+      <div class="hack-card__header">
         <h3 class="hack-card__title" id="hack-${hack.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}">${hack.title}</h3>
         <span class="hack-card__cadr">${hack.tag}</span>
       </div>
-      <p>${hack.description}</p>
+      <p style="color: var(--color-text-secondary);">${hack.description}</p>
       <ol class="hack-card__steps">
         ${stepsList}
       </ol>
-      <p style="margin-top: 0.5rem;"><small><strong>Estimated Cost:</strong> ${hack.cost}</small></p>
+      <div class="hack-card__footer">
+        <span>Implementation Cost</span>
+        <span class="hack-card__cost">${hack.cost}</span>
+      </div>
     </article>
   `;
 }
