@@ -1,0 +1,115 @@
+/* ============================================
+   AeroShield — Component Styles
+   ============================================ */
+
+/* AQI Badge — Colorblind-safe triad */
+.aqi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+}
+.aqi-badge--good         { background: var(--aqi-good); }
+.aqi-badge--satisfactory { background: var(--aqi-satisfactory); }
+.aqi-badge--moderate     { background: var(--aqi-moderate); }
+.aqi-badge--poor         { background: var(--aqi-poor); }
+.aqi-badge--very-poor    { background: var(--aqi-very-poor); }
+.aqi-badge--severe       { background: var(--aqi-severe); }
+.aqi-badge__icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+.aqi-badge__value { font-size: var(--font-size-xl); font-weight: 800; }
+
+/* Routine Table */
+.routine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+.routine-table th,
+.routine-table td {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+.routine-table th {
+  background: #F3F4F6;
+  font-weight: 700;
+}
+.routine-table tr:hover td {
+  background: #F9FAFB;
+}
+.routine-table .time-safe { font-weight: 700; color: var(--aqi-good); }
+.routine-table .time-danger { font-weight: 700; color: var(--aqi-severe); }
+
+/* Hack Card */
+.hack-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.hack-card__title { font-size: var(--font-size-lg); font-weight: 700; margin-bottom: var(--space-sm); }
+.hack-card__cadr {
+  display: inline-block;
+  background: #E0F2FE;
+  color: #0C4A6E;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 9999px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+.hack-card__steps { margin-top: var(--space-sm); padding-left: var(--space-lg); }
+.hack-card__steps li { margin-bottom: var(--space-xs); }
+
+/* Impact Meter */
+.impact-meter {
+  display: grid;
+  gap: var(--space-md);
+}
+.impact-meter__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius);
+}
+.impact-meter__label { font-weight: 600; }
+.impact-meter__value { font-size: var(--font-size-lg); font-weight: 800; color: var(--aqi-good); }
+.impact-meter__derivation {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-top: var(--space-xs);
+}
+
+/* Pledge List */
+.pledge-list { padding-left: var(--space-lg); }
+.pledge-list li { margin-bottom: var(--space-sm); }
+
+/* Nav Tabs */
+.nav { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); }
+.nav__tabs { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.nav__tab {
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  min-height: 44px;
+}
+.nav__tab[aria-selected="true"] {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+.nav__tab:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}

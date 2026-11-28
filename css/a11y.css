@@ -1,0 +1,62 @@
+/* ============================================
+   AeroShield — Accessibility Overrides
+   WCAG 2.1 AA + AAA
+   ============================================ */
+
+/* Skip link — visible only on focus */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 1000;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* High contrast mode (user toggle or system preference) */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text: #000000;
+    --color-text-muted: #1A1A2E;
+    --color-border: #000000;
+  }
+  .btn--primary { background: #000000; }
+  .btn--secondary { background: #FFFFFF; color: #000000; border-color: #000000; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Force visible focus for keyboard users */
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Ensure table headers are distinguishable */
+.routine-table th {
+  border-bottom: 3px solid var(--color-text);
+}
+
+/* Ensure form labels are always visible and associated */
+label {
+  display: block;
+  margin-bottom: var(--space-xs);
+}

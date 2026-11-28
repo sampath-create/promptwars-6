@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://generativelanguage.googleapis.com; img-src 'self' data:; font-src 'self'">
+  <meta name="description" content="AeroShield — GenAI-powered Urban Air Quality Assistant. Navigate winter smog with low-emission routines, IAQ hacks, and impact tracking.">
+  <title>AeroShield — Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/a11y.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header role="banner" class="header">
+    <h1 class="header__title">
+      <span aria-hidden="true">🛡️</span> AeroShield
+    </h1>
+    <p class="header__subtitle">Urban Air Quality Assistant</p>
+  </header>
+
+  <nav role="navigation" aria-label="Main navigation" class="nav">
+    <div role="tablist" aria-label="Dashboard sections" class="nav__tabs">
+      <button role="tab" aria-selected="true" aria-controls="panel-routine" id="tab-routine" class="nav__tab">
+        Daily Routines
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="panel-iaq" id="tab-iaq" class="nav__tab">
+        IAQ Hacks
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="panel-impact" id="tab-impact" class="nav__tab">
+        Impact
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="panel-community" id="tab-community" class="nav__tab">
+        Community
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" role="main" class="main">
+    <!-- AQI Status -->
+    <section aria-labelledby="aqi-heading" class="section">
+      <h2 id="aqi-heading" class="section__title">Current Air Quality</h2>
+      <div role="status" aria-live="polite" aria-atomic="true" id="aqi-status" class="aqi-status">
+        <!-- Rendered by js/ui/components/aqi-badge.js -->
+        <p class="aqi-status__placeholder">Loading air quality data…</p>
+      </div>
+      <div id="smog-alert" role="alert" aria-live="assertive" class="alert alert--hidden"></div>
+    </section>
+
+    <!-- Location & Persona -->
+    <section aria-labelledby="location-heading" class="section">
+      <h2 id="location-heading" class="section__title">Your Context</h2>
+      <form id="context-form" class="form" aria-label="Location and lifestyle preferences">
+        <div class="form__group">
+          <label for="city-input">City</label>
+          <input type="text" id="city-input" name="city" placeholder="e.g., Delhi" autocomplete="off" required>
+        </div>
+        <div class="form__group">
+          <label for="persona-select">Family Member Profile</label>
+          <select id="persona-select" name="persona">
+            <option value="healthy">Healthy Adult</option>
+            <option value="infant">Infant / Parent of Young Child</option>
+            <option value="asthmatic">Asthmatic / Respiratory Condition</option>
+            <option value="senior">Senior Citizen (65+)</option>
+            <option value="athlete">Athlete / High-Intensity Exerciser</option>
+            <option value="commuter">Daily Commuter</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label for="commute-km">Commute Distance (km one-way)</label>
+          <input type="number" id="commute-km" name="commuteKm" min="0" max="100" step="0.5" value="10">
+        </div>
+        <div class="form__group">
+          <label for="room-size">Room Volume (m³) — for IAQ calculations</label>
+          <input type="number" id="room-size" name="roomVolume" min="10" max="500" step="5" value="40">
+        </div>
+        <button type="submit" class="btn btn--primary">Generate My Plan</button>
+      </form>
+    </section>
+
+    <!-- Tab Panels -->
+    <section role="tabpanel" id="panel-routine" aria-labelledby="tab-routine" class="panel panel--active">
+      <h2 class="section__title">Low-Emission Daily Routine</h2>
+      <div id="routine-output" class="routine-output" aria-live="polite">
+        <p>Submit your context above to generate a personalized 24-hour routine.</p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-iaq" aria-labelledby="tab-iaq" class="panel panel--hidden">
+      <h2 class="section__title">Indoor Air Quality Hacks</h2>
+      <div id="iaq-output" class="iaq-output" aria-live="polite">
+        <p>Submit your context above to get tailored IAQ recommendations.</p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" class="panel panel--hidden">
+      <h2 class="section__title">Your Impact Scorecard</h2>
+      <div id="impact-output" class="impact-output" aria-live="polite">
+        <p>Submit your context above to see the direct impact of your choices.</p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-community" aria-labelledby="tab-community" class="panel panel--hidden">
+      <h2 class="section__title">Community Action</h2>
+      <div id="community-output" class="community-output">
+        <p>Share your smog-fighting pledges with your neighborhood.</p>
+        <ul class="pledge-list" role="list">
+          <li>I will shift my commute to metro this week.</li>
+          <li>I will build a Corsi-Rosenthal box for my home.</li>
+          <li>I will check on elderly neighbors during severe smog days.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <section aria-labelledby="ai-heading" class="section">
+      <h2 id="ai-heading" class="section__title">Ask AeroShield AI</h2>
+      <form id="ai-form" class="form form--inline" aria-label="Ask the AI assistant a question">
+        <label for="ai-input" class="sr-only">Your question about air quality</label>
+        <input type="text" id="ai-input" name="question" placeholder="e.g., Is it safe for my child to play outside at 6 AM?" autocomplete="off">
+        <button type="submit" class="btn btn--secondary">Ask</button>
+      </form>
+      <div id="ai-response" role="status" aria-live="polite" class="ai-response" aria-label="AI assistant response"></div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="footer">
+    <p>AeroShield · PromptWars Challenge 6 · Zero dependencies · WCAG 2.1 AAA</p>
+    <p class="footer__disclaimer">
+      <small>AeroShield provides informational guidance only. It is not a medical device. 
+      Consult a physician for health decisions. AQI data from Open-Meteo (free, no API key).</small>
+    </p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

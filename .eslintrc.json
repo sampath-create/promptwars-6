@@ -1,0 +1,23 @@
+{
+  "env": {
+    "browser": true,
+    "es2024": true,
+    "node": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2024,
+    "sourceType": "module"
+  },
+  "extends": "eslint:recommended",
+  "rules": {
+    "no-var": "error",
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-unused-vars": "error",
+    "eqeqeq": "error",
+    "no-console": "warn",
+    "prefer-const": "error",
+    "no-global-assign": "error",
+    "no-undef": "error"
+  }
+}
